@@ -1,9 +1,14 @@
+# Dependabot runs on Mondays and Thursdays. Updates are grouped per ecosystem to
+# reduce the number of individual PRs; major cargo updates still get their own
+# PRs.
 version: 2
 updates:
   - package-ecosystem: cargo
     directory: /
     schedule:
-      interval: daily
+      interval: "cron"
+      cronjob: "0 3 * * 1,4"
+      timezone: "Etc/UTC"
     allow:
       - dependency-type: "all"
     ignore:
@@ -15,8 +20,19 @@ updates:
       - dependency-name: "futures-task"
       - dependency-name: "futures-util"
       - dependency-name: "tracing-core"
+    groups:
+      cargo-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: daily
+      interval: "cron"
+      cronjob: "0 3 * * 1,4"
+      timezone: "Etc/UTC"
+    groups:
+      actions:
+        patterns:
+          - "*"

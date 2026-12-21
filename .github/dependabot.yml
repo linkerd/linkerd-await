@@ -11,15 +11,6 @@ updates:
       timezone: "Etc/UTC"
     allow:
       - dependency-type: "all"
-    ignore:
-      - dependency-name: "clap_derive"
-      - dependency-name: "futures-channel"
-      - dependency-name: "futures-core"
-      - dependency-name: "futures-io"
-      - dependency-name: "futures-sink"
-      - dependency-name: "futures-task"
-      - dependency-name: "futures-util"
-      - dependency-name: "tracing-core"
     groups:
       cargo-minor-patch:
         update-types:
